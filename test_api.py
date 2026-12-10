@@ -3,16 +3,7 @@ import time
 import pytest
 import requests
 
-BASE = os.getenv("API_URL", "https://jsonplaceholder.typicode.com")
-
-
-@pytest.fixture
-def call():
-    def _call(method, path, **kwargs):
-        start = time.perf_counter()
-        r = requests.request(method, BASE + path, timeout=10, **kwargs)
-        return r, time.perf_counter() - start
-    return _call
+BASE = "https://jsonplaceholder.typicode.com"
 
 
 def test_get_post_returns_200():
